@@ -247,12 +247,12 @@
     .wd-limescale-map .wd-map-wrap{ flex-direction:column; align-items:center; }
     .wd-limescale-map .wd-hint{ position:static; margin-bottom:8px; }
     .wd-limescale-map svg.wd-map{ max-width:460px; margin:0 auto; }
-    .wd-limescale-map .wd-card{
-      position:relative;
-      width:100%;
-      margin-top:14px;
-      box-shadow:0 2px 10px rgba(15,23,42,0.10);
-    }
+  }
+  .wd-limescale-map.wd-touch-mode .wd-card{
+    position:relative;
+    width:100%;
+    margin-top:14px;
+    box-shadow:0 2px 10px rgba(15,23,42,0.10);
   }
 </style>
 </head>
@@ -394,6 +394,8 @@
   var svgEl = document.querySelector('svg.wd-map');
   var activeId = null;
   var isHoverCapable = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var mapRoot = document.getElementById('wdMap');
+  if(mapRoot){ mapRoot.classList.add(isHoverCapable ? 'wd-hover-mode' : 'wd-touch-mode'); }
 
   CITIES.forEach(function(c){
     var g = document.createElementNS('http://www.w3.org/2000/svg','g');
@@ -468,7 +470,7 @@
     if(!card.contains(e.target) && !e.target.closest('.wd-city')){ hideCardAll(); }
   });
 
-  function isMobile(){ return window.innerWidth <= 700; }
+  function isMobile(){ return !isHoverCapable; }
 
   function showCard(c, groupEl){
     document.querySelectorAll('.wd-city').forEach(function(el){ el.classList.remove('wd-active'); });
